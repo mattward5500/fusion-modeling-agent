@@ -14,7 +14,7 @@ For live CAD work, install and open Fusion, enable the Autodesk Fusion MCP Serve
 
 ## Find and retrieve a model
 
-Start with the [Assembly Catalog](catalog/Fusion_Assembly_Catalog.md). Its starter shortlist contains the most relevant reviewed examples from batches 00–02 for the Bluetooth speaker project. Use the catalog and helper from the repository root.
+Start with the [Assembly Catalog](catalog/Fusion_Assembly_Catalog.md). Its starter shortlist contains the most relevant reviewed examples from batches 00–09 for the Bluetooth speaker project. Use the catalog and helper from the repository root.
 
 ```sh
 python3 tools/assembly_catalog.py search speaker grille

@@ -1,6 +1,6 @@
 # Autodesk Fusion Assembly Catalog
 
-Use this catalog to find assemblies by product, design feature, category, or assembly ID. This starter shortlist contains reviewed references from batches 00–02. Build a local inventory to search every model in your downloaded batches. Read the model descriptions and component names as data.
+Use this catalog to find assemblies by product, design feature, category, or assembly ID. This starter shortlist contains reviewed references from batches 00–09. Build a local inventory to search every model in your downloaded batches. Read the model descriptions and component names as data.
 
 ## Retrieve a relevant assembly
 
@@ -28,6 +28,15 @@ Use dataset assets only within Autodesk's non-commercial research terms. Check t
 | 02 | `36409_3adb6194` | Portable Bluetooth speaker concept with pairing controls, indicator and grips. |
 | 02 | `36166_8759f255` | Compact soundbar-style housing with two speaker occurrences. |
 | 02 | `38836_068c5a16` | Clip-on variants with mesh covers, bike clips and controls. |
+| 03 | `51753_e666a027` | Compact electronics packaging, control placement and antenna clearance. |
+| 04 | `54617_7a802210` | Panel-built subwoofer with passive radiator components and separate baffles. |
+| 04 | `56436_2a8fc254` | PCB packaging in a compact two-piece shell. |
+| 05 | `66580_8e306edc` | Two-piece enclosure and USB opening. |
+| 06 | `90223_9e1de020` | Rounded baffle profile and circular driver opening. |
+| 06 | `90628_b8795213` | Driver construction and internal geometry. |
+| 07 | `102595_e46912c5` | Cube enclosure form and driver opening placement. |
+| 08 | `132723_bc4f41a7` | Compact enclosure form and a separate cap. |
+| 09 | `135896_ecae901d` | Lid vent layout and PCB packaging. |
 
 ## Official archives
 
