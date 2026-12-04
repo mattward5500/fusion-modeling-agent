@@ -20,6 +20,12 @@ For live CAD work, install and open Fusion, enable the Autodesk Fusion MCP Serve
 
 You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** Claude uses that brief to search before it asks for design geometry. See [Modeling Workflow](skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
 
+## Render a completed model
+
+Install [fusion-rendering-skill.zip](fusion-rendering-skill.zip) as a second Claude Skill, or run `python3 tools/package_skill.py fusion-rendering` to rebuild the ZIP. For Claude Code, run `cp -R skills/fusion-rendering .claude/skills/` after the setup above.
+
+After the model handoff, ask Claude for the views and finish you want. For example, “Render the current speaker revision in matte charcoal. Show the grille and controls in a three-quarter view and the ports in a rear view.” The [rendering skill](skills/fusion-rendering/SKILL.md) covers scene setup, local Fusion rendering, and image review. When the session cannot render, it provides settings for an operator and marks execution pending.
+
 ## Find and retrieve a model
 
 Start with the [Assembly Catalog](catalog/Fusion_Assembly_Catalog.md). Its starter shortlist contains the most relevant reviewed examples from batches 00–10 for speaker and electronics-enclosure projects. Use the catalog and helper from the repository root.

@@ -105,6 +105,10 @@ Provide:
 - Outstanding risks and unresolved assumptions.
 - References used during modeling.
 
+## Optional rendering handoff
+
+When the user asks for images of the built model, use the installed `fusion-rendering` skill. Pass along the model revision, configuration, validation status and any known finish requirements. Render from that revision or a separate visual copy and confirm what was actually exported.
+
 ## Operational principles
 
 Preserve original source files. Work on separate versions when making significant modifications.
