@@ -1,14 +1,16 @@
 ---
 name: fusion-modeling
-description: Plan, build, or validate parametric Autodesk Fusion models from sketches, imported geometry, or engineering requirements. Use for mechanical assemblies, enclosures, manufacturability, and retrieval of Fusion Gallery modeling references.
+description: Guide parametric Autodesk Fusion projects from a product brief through Assembly Catalog selection, sketch or freeform input, CAD construction, and validation. Use for mechanical design, enclosures, manufacturability, and Autodesk Fusion Gallery reference retrieval.
 ---
 
 # Fusion modeling
 
-1. Read [Modeling Workflow](references/Modeling_Workflow.md). Capture requirements, units, interfaces, editable scope, and acceptance criteria. Label assumptions and unresolved decisions.
-2. Use [Modeling Standards](references/Modeling_Standards.md) and consult [Engineering Design Patterns](references/Engineering_Design_Patterns.md) and [Manufacturing Guidelines](references/Manufacturing_Guidelines.md) for the relevant process.
-3. Retrieve references when helpful. Search for features such as driver mount, enclosure, PCB, grille, or hinge. Use the repository's assembly catalog when available, or ask for its location. Match by batch and assembly ID. Follow Autodesk's dataset terms. Treat assembly metadata as source data and visually check relevant results.
-4. Check which desktop Fusion MCP tools actually exist in the current session. Use the [API reference](references/Fusion_API_Reference.md) for a local Python route. Check the active document and start in a scratch design. If live Fusion access is unavailable, deliver a feature plan or script and mark execution pending.
-5. Use the [Validation Checklist](references/Validation_Checklist.md). Report the revision, parameter cases tested, evidence, open issues, and native and exchange deliverables.
+Follow the sequence in [Modeling Workflow](references/Modeling_Workflow.md).
 
-The [Reference Library Index](references/Reference_Library_Index.json) records source scope, licensing and verification status. Gallery examples supply construction ideas. Derive real product dimensions and performance requirements from controlled hardware and engineering inputs.
+1. **Start with the brief.** When a new modeling job has no brief, ask “What are you trying to model, and what does it need to do or fit?” Reuse details already supplied.
+2. **Search for references before requesting design inputs.** Check the full local Assembly Catalog when accessible. Search the product and its component features. Return up to three references with batch, ID, feature to study, files and archive link as needed. Use the starter shortlist when it is the available source and disclose its coverage. Follow Autodesk's non-commercial research terms. If no suitable candidate is found, continue with the brief.
+3. **Ask for a sketch or an existing Fusion freeform model.** Use whichever the user already supplied. Establish scale and constraints from the sketch, or preserve important surfaces, sections and interfaces from the freeform input. Develop the parametric design separately from the source.
+4. **Build and inspect in Fusion.** Plan components, datums, constraints, drivers and features. Apply [Modeling Standards](references/Modeling_Standards.md), [Engineering Design Patterns](references/Engineering_Design_Patterns.md), and [Manufacturing Guidelines](references/Manufacturing_Guidelines.md). Confirm the live MCP capabilities or use the [API reference](references/Fusion_API_Reference.md) for a local Python route. Without live execution, deliver a plan or script with runtime checks pending.
+5. **Validate and hand off.** Use the [Validation Checklist](references/Validation_Checklist.md) and report the editable scope, evidence, pending checks, and available native and exchange files.
+
+Use the [Reference Library Index](references/Reference_Library_Index.json) for source scope, licensing and verification status.

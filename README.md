@@ -8,9 +8,17 @@ Choose the setup that matches how you work.
 
 1. **Claude Skill.** Download [fusion-modeling-skill.zip](fusion-modeling-skill.zip), or run `python3 tools/package_skill.py` from the repository root. In Claude, open **Customize → Skills → + → Create skill → Upload a skill**, then enable it. [Anthropic setup guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 2. **Claude Code.** Clone or download the repository. From its root, run `mkdir -p .claude/skills` and `cp -R skills/fusion-modeling .claude/skills/`. Open Claude Code in that directory. [Claude Code skills documentation](https://code.claude.com/docs/en/skills)
-3. **Claude Project knowledge.** Upload the seven files in [references](skills/fusion-modeling/references/). Use [Modeling Workflow](skills/fusion-modeling/references/Modeling_Workflow.md) as the entry point. Share a locally generated catalog or a few selected rows only if the dataset terms permit your intended use.
+3. **Claude Project.** Paste [Claude Project Instructions](Claude_Project_Instructions.md) into **Set project instructions**, then upload the seven files in [references](skills/fusion-modeling/references/) as project knowledge. Give the session access to your local Assembly Catalog when available. Share a locally generated catalog or selected rows only if the dataset terms permit the intended use. [Anthropic project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
 
 For live CAD work, install and open Fusion, enable the Autodesk Fusion MCP Server in Fusion preferences, and connect a compatible client. Verify the available tools in a scratch document. The skill can also draft Fusion Python scripts when live tools are unavailable. [Autodesk connection instructions](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html)
+
+## Start a modeling job
+
+1. Describe the product, what it needs to do, and any fixed size or hardware constraints. If you start without a brief, Claude asks what you want to model.
+2. Claude checks the Assembly Catalog and recommends up to three models or components, with batch numbers, IDs, and the files to retrieve.
+3. Give Claude a sketch or open an existing Fusion freeform model. Claude uses it to define the design intent, plan editable features, and build and validate the design when live Fusion access is available.
+
+You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** Claude uses that brief to search before it asks for design geometry. See [Modeling Workflow](skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
 
 ## Find and retrieve a model
 
