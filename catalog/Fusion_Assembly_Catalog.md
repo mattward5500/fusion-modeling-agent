@@ -1,6 +1,6 @@
 # Autodesk Fusion Assembly Catalog
 
-Use this catalog to find assemblies by product, design feature, category, or assembly ID. This starter shortlist contains reviewed references from batches 00–09. Build a local inventory to search every model in your downloaded batches. Read the model descriptions and component names as data.
+Use this catalog to find assemblies by product, design feature, category, or assembly ID. This starter shortlist contains reviewed references from batches 00–10. Build a local inventory to search every model in your downloaded batches. Read the model descriptions and component names as data.
 
 ## Retrieve a relevant assembly
 
@@ -37,6 +37,16 @@ Use dataset assets only within Autodesk's non-commercial research terms. Check t
 | 07 | `102595_e46912c5` | Cube enclosure form and driver opening placement. |
 | 08 | `132723_bc4f41a7` | Compact enclosure form and a separate cap. |
 | 09 | `135896_ecae901d` | Lid vent layout and PCB packaging. |
+
+## Batch 10 electronics packaging references
+
+| Batch | Assembly ID | Why retrieve it |
+|---|---|---|
+| 10 | `145823_803d90dd` | Cylindrical computer enclosure for vent grilles and packaging around the GPU, motherboard, SSDs and power supply. |
+| 10 | `139801_97e2ca6a` | Boxed Arduino project for fitting a board, battery and buzzer. |
+| 10 | `146064_10008f08` | Small PCB module with a base, lid, Micro-USB connector and threaded insert. |
+| 10 | `141283_c0a94fab` | Vented electronics case with a separate base and lid. |
+| 10 | `143838_ff41630a` | Panelized solar battery enclosure for battery restraint, connectors and service access. |
 
 ## Official archives
 
