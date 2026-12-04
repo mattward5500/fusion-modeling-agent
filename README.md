@@ -1,0 +1,45 @@
+# Fusion Modeling & Engineering Agent
+
+An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The Assembly Catalog lets you narrow a project to a few reference models before importing geometry.
+
+## Set up Claude
+
+Choose the setup that matches how you work.
+
+1. **Claude Skill.** Download [fusion-modeling-skill.zip](fusion-modeling-skill.zip), or run `python3 tools/package_skill.py` from the repository root. In Claude, open **Customize → Skills → + → Create skill → Upload a skill**, then enable it. [Anthropic setup guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+2. **Claude Code.** Clone or download the repository. From its root, run `mkdir -p .claude/skills` and `cp -R skills/fusion-modeling .claude/skills/`. Open Claude Code in that directory. [Claude Code skills documentation](https://code.claude.com/docs/en/skills)
+3. **Claude Project knowledge.** Upload the seven files in [references](skills/fusion-modeling/references/). Use [Modeling Workflow](skills/fusion-modeling/references/Modeling_Workflow.md) as the entry point. Share a locally generated catalog or a few selected rows only if the dataset terms permit your intended use.
+
+For live CAD work, install and open Fusion, enable the Autodesk Fusion MCP Server in Fusion preferences, and connect a compatible client. Verify the available tools in a scratch document. The skill can also draft Fusion Python scripts when live tools are unavailable. [Autodesk connection instructions](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html)
+
+## Find and retrieve a model
+
+Start with the [Assembly Catalog](catalog/Fusion_Assembly_Catalog.md). Its starter shortlist contains the most relevant reviewed examples from batches 00–02 for the Bluetooth speaker project. Use the catalog and helper from the repository root.
+
+```sh
+python3 tools/assembly_catalog.py search speaker grille
+python3 tools/assembly_catalog.py search enclosure --catalog /path/to/Fusion_Assembly_Catalog.md
+```
+
+Search terms are combined with AND. A result includes a batch and assembly ID. If the archive is missing, use the catalog's official Autodesk link for that batch. Autodesk distributes complete batch archives. The retrieval command extracts only selected members from an archive you have downloaded. It uses Python 3 and `bsdtar` with 7z support, which ships on macOS.
+
+```sh
+python3 tools/assembly_catalog.py extract local-data/a1.0.0_02.7z 36189_4338d4eb --output local-data/references --files preview step
+```
+
+Open the extracted `assembly.png` to confirm the match, then import `assembly.step` in Fusion. Request `metadata` for component names and relationships, or `smt` for a workflow that needs native kernel geometry. STEP provides geometry. To use a full local catalog from downloaded archives, rebuild it whenever you add batches.
+
+```sh
+python3 tools/assembly_catalog.py index /path/to/archives --output local-data/Fusion_Assembly_Catalog.md
+python3 tools/assembly_catalog.py search speaker --catalog local-data/Fusion_Assembly_Catalog.md
+```
+
+The index reads assembly metadata and leaves other members in their archives. Its product clues come from source tags and part names, so confirm them in the preview before selecting a model.
+
+## Example request
+
+> Find a compact Bluetooth speaker enclosure with two driver positions, a service panel and accessible controls. Give me up to three Assembly Catalog references with batch numbers and IDs. Then propose a Fusion feature plan with editable baffle thickness, driver spacing, and rear panel clearance.
+
+## Dataset use
+
+Autodesk licenses the Fusion 360 Gallery Dataset for non-commercial research. Retrieve archives from Autodesk. Review the license before sharing assets or generated metadata. This repository contains original guidance and a curated reference list. Keep downloaded assets and source-derived catalogs local during normal use. [Autodesk dataset license](https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md)
