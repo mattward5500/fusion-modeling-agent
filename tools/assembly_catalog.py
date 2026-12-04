@@ -97,7 +97,7 @@ def index(args):
 def search(args):
     terms = [term.casefold() for term in args.terms]
     batch = None
-    count = 0
+    seen = set()
     for line in args.catalog.read_text(encoding="utf-8").splitlines():
         heading = re.fullmatch(r"## Batch (\d\d)", line)
         if heading:
@@ -110,11 +110,14 @@ def search(args):
         else:
             row_batch = batch
         ids = re.findall(r"(?<!\w)\d+_[0-9a-f]{8}(?!\w)", line)
-        if row_batch is None or not ids:
+        if row_batch is None:
             continue
-        count += 1
-        print(f"Batch {row_batch} · {', '.join(ids)}\n  {line}")
-    print(f"{count} matching rows")
+        new_ids = [id for id in dict.fromkeys(ids) if (row_batch, id) not in seen]
+        if not new_ids:
+            continue
+        seen.update((row_batch, id) for id in new_ids)
+        print(f"Batch {row_batch} · {', '.join(new_ids)}\n  {line}")
+    print(f"{len(seen)} matching assemblies")
 
 
 def main():
