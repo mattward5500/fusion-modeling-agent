@@ -26,6 +26,12 @@ Install [fusion-rendering-skill.zip](fusion-rendering-skill.zip) as a second Cla
 
 After the model handoff, ask Claude for the views and finish you want. For example, “Render the current speaker revision in matte charcoal. Show the grille and controls in a three-quarter view and the ports in a rear view.” The [rendering skill](skills/fusion-rendering/SKILL.md) covers scene setup, local Fusion rendering, and image review. When the session cannot render, it provides settings for an operator and marks execution pending.
 
+## Animate a completed model
+
+Install [fusion-animation-skill.zip](fusion-animation-skill.zip) as its own Claude Skill, or run `python3 tools/package_skill.py fusion-animation` to rebuild the ZIP. For Claude Code, copy the [animation skill folder](skills/fusion-animation/) to `.claude/skills/`.
+
+After the model handoff, ask for an exploded view, assembly sequence, or camera walkthrough. For example, “Make an eight-second exploded view of the current speaker. Keep the chassis fixed, remove the rear cover, and reveal the PCB and driver.” The [animation skill](skills/fusion-animation/SKILL.md) plans the storyboard, checks Fusion's available controls, and verifies the video if it can publish. If execution is unavailable, it delivers the timed storyboard with publishing pending.
+
 ## Find and retrieve a model
 
 Start with the [Assembly Catalog](catalog/Fusion_Assembly_Catalog.md). Its starter shortlist contains the most relevant reviewed examples from batches 00–10 for speaker and electronics-enclosure projects. Use the catalog and helper from the repository root.

@@ -105,9 +105,11 @@ Provide:
 - Outstanding risks and unresolved assumptions.
 - References used during modeling.
 
-## Optional rendering handoff
+## Optional rendering and animation handoff
 
 When the user asks for images of the built model, use the installed `fusion-rendering` skill. Pass along the model revision, configuration, validation status and any known finish requirements. Render from that revision or a separate visual copy and confirm what was actually exported.
+
+When the user asks for a video, exploded view, assembly sequence, or camera walkthrough, use the installed `fusion-animation` skill. Pass along the model revision, configuration, component names and validation status. Preserve the assembled model and verify the storyboard and exported video when available.
 
 ## Operational principles
 

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skill", nargs="?", default="fusion-modeling",
-                        choices=("fusion-modeling", "fusion-rendering"))
+                        choices=("fusion-modeling", "fusion-rendering", "fusion-animation"))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     source = ROOT / "skills" / args.skill
