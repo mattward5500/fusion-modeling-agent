@@ -30,7 +30,7 @@ After the model handoff, ask Claude for the views and finish you want. For examp
 
 Install [blender-product-rendering-skill.zip](blender-product-rendering-skill.zip) as a Claude Skill. In Claude Code, copy the [skill folder](skills/blender-product-rendering/) into .claude/skills/. Rebuild the ZIP with python3 tools/package_skill.py blender-product-rendering.
 
-Give the session access to Blender, the model, and your local 02_Blender_References folder. The skill reads Blender_Reference_Index.md and chooses examples for each shot. Ask for a studio hero, a material close-up, or an exploded still. It prepares an editable scene and runs Blender locally when available. The source examples are kept in the local library.
+Give the session access to Blender, the model, and your local 02_Blender_References folder. The skill reads Blender_Reference_Index.md and chooses examples for each shot. Ask for a studio hero, a material close-up, an exploded still, or a cinematic exploded animation. It prepares an editable scene and runs Blender locally when available. The source examples are kept in the local library.
 
 ## Animate a completed model
 
