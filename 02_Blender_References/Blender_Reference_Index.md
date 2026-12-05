@@ -2,6 +2,10 @@
 
 Choose references for each shot. Open source scenes to study their lights, cameras, and materials. Use published films for composition and movement. Check the author's terms before reusing assets. The destinations below are relative to this folder.
 
+## Installed by local setup
+
+Unless you chose offline setup, look for `textures/Terlenka_2K/terlenka_2k.blend` and its linked maps, `lighting/studio_small_08_2k.exr`, and `models/BoomBox.glb`. Use the weave to study surface detail, the HDRI for studio reflections, and the radio model to test import and lighting. The table also links to the higher-resolution downloads and editable studio scenes.
+
 ## Downloadable scenes and assets
 
 | Reference | How to download and store it | Use |

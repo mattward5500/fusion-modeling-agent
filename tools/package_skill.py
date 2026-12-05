@@ -12,7 +12,7 @@ def main():
                         choices=("fusion-modeling", "blender-product-rendering"))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    source = ROOT / "skills" / args.skill
+    source = ROOT / ".claude" / "skills" / args.skill
     destination = args.output or ROOT / f"{args.skill}-skill.zip"
     destination.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(destination, "w", ZIP_DEFLATED) as package:

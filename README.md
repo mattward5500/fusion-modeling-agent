@@ -2,17 +2,28 @@
 
 An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The Assembly Catalog lets you narrow a project to a few reference models before importing geometry.
 
-Following the video tutorial? Start with [Download the Tutorial References](Reference_Downloads.md) for the Autodesk batch, Blender scenes, materials, and animation examples.
+## Set up from the GitHub link
 
-## Set up Claude
+In a **local Claude Code session** with Git and Python 3.9 or newer, paste:
 
-Choose the setup that matches how you work.
+> Set up https://github.com/mattward5500/fusion-modeling-agent on this computer. Follow the repository's setup steps, download the starter Blender references, and check what I still need to enable in Fusion.
 
-1. **Claude Skill.** Download [fusion-modeling-skill.zip](fusion-modeling-skill.zip), or run `python3 tools/package_skill.py` from the repository root. In Claude, open **Customize → Skills → + → Create skill → Upload a skill**, then enable it. [Anthropic setup guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-2. **Claude Code.** Clone or download the repository. From its root, run `mkdir -p .claude/skills` and `cp -R skills/fusion-modeling .claude/skills/`. Open Claude Code in that directory. [Claude Code skills documentation](https://code.claude.com/docs/en/skills)
-3. **Claude Project.** Paste [Claude Project Instructions](Claude_Project_Instructions.md) into **Set project instructions**, then upload the seven files in [references](skills/fusion-modeling/references/) as project knowledge. Give the session access to your local Assembly Catalog when available. Share a locally generated catalog or selected rows only if the dataset terms permit the intended use. [Anthropic project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
+Claude can use your existing checkout or clone the repository into a folder you can access. If your session starts elsewhere, open the checkout as the active project so Claude Code loads the included instructions and both skills. If you prefer to run setup yourself:
 
-For live CAD work, install and open Fusion, enable the Autodesk Fusion MCP Server in Fusion preferences, and connect a compatible client. Verify the available tools in a scratch document. The skill can also draft Fusion Python scripts when live tools are unavailable. [Autodesk connection instructions](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html)
+```sh
+git clone https://github.com/mattward5500/fusion-modeling-agent.git
+cd fusion-modeling-agent
+python3 tools/setup_project.py
+claude
+```
+
+The checkout already contains **Fusion Modeling**, **Blender Product Rendering**, the project instructions, the starter Assembly Catalog, and the Fusion MCP configuration. The setup command creates the local working folders and downloads about 66 MB of CC0 references: Terlenka fabric, a studio HDRI, and an importable radio model. It verifies the files and reuses them on subsequent runs. Add `--offline` to set up without downloads. [Claude Code project skills](https://code.claude.com/docs/en/skills#choose-where-skills-load) · [Claude project instructions in a checkout](https://code.claude.com/docs/en/memory)
+
+**One-time app setup.** Install and sign in to Fusion, open a design, then enable **Preferences → General → API → Fusion MCP Server**. Claude Code asks you to approve the project connection to Fusion's default local port when you open the checkout. Install Blender for local rendering. The setup command checks for its executable. After connecting, test Fusion on a scratch document. [Autodesk connection instructions](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html) · [Blender downloads](https://www.blender.org/download/)
+
+**Using Claude in a browser?** You can still give Claude the link and follow its setup guidance. To configure a Claude Project, paste [Claude Project Instructions](Claude_Project_Instructions.md) into **Set project instructions**, upload the seven [context files](.claude/skills/fusion-modeling/references/), and optionally install the [modeling ZIP](fusion-modeling-skill.zip) and [Blender ZIP](blender-product-rendering-skill.zip) via **Customize → Skills**. Use a local session or a connected desktop tool for Fusion and Blender execution. [Claude Project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) · [Claude Skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+**Following the tutorial?** The [reference download guide](Reference_Downloads.md) links to editable Blender studio scenes, animation examples, and optional Autodesk CAD batches. The Autodesk batch is only needed when you choose to retrieve a model from it.
 
 ## Start a modeling job
 
@@ -20,11 +31,11 @@ For live CAD work, install and open Fusion, enable the Autodesk Fusion MCP Serve
 2. Claude checks the Assembly Catalog and recommends up to three models or components, with batch numbers, IDs, and the files to retrieve.
 3. Give Claude a sketch or open an existing Fusion freeform model. Claude uses it to define the design intent, plan editable features, and build and validate the design when live Fusion access is available.
 
-You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** Claude uses that brief to search before it asks for design geometry. See [Modeling Workflow](skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
+You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** Claude uses that brief to search before it asks for design geometry. See [Modeling Workflow](.claude/skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
 
 ## Render and animate in Blender
 
-Install [blender-product-rendering-skill.zip](blender-product-rendering-skill.zip) in Claude. For Claude Code, copy the [skill folder](skills/blender-product-rendering/) to `.claude/skills/`. Rebuild the ZIP with `python3 tools/package_skill.py blender-product-rendering`.
+The [Blender skill](.claude/skills/blender-product-rendering/) is included in Claude Code checkouts. Use the [skill ZIP](blender-product-rendering-skill.zip) for manual installation, or rebuild it with `python3 tools/package_skill.py blender-product-rendering`.
 
 Give the session access to Blender, the model, and your local `02_Blender_References` folder. After modeling in Fusion, use the Blender skill for studio stills, texture close-ups, exploded views, assembly animations, and camera walkthroughs. It reads the reference index, prepares an editable scene, and renders locally when available.
 
