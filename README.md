@@ -2,6 +2,8 @@
 
 An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The Assembly Catalog lets you narrow a project to a few reference models before importing geometry.
 
+Following the video tutorial? Start with [Download the Tutorial References](Reference_Downloads.md) for the Autodesk batch, Blender scenes, materials, and animation examples.
+
 ## Set up Claude
 
 Choose the setup that matches how you work.

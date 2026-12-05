@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 local-data/
+
+/02_Blender_References/*
+!/02_Blender_References/Blender_Reference_Index.md
