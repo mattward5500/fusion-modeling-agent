@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skill", nargs="?", default="fusion-modeling",
-                        choices=("fusion-modeling", "fusion-rendering", "fusion-animation"))
+                        choices=("fusion-modeling", "fusion-rendering", "fusion-animation",
+                                 "blender-product-rendering"))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     source = ROOT / "skills" / args.skill
@@ -17,7 +18,7 @@ def main():
     destination.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(destination, "w", ZIP_DEFLATED) as package:
         for file in sorted(source.rglob("*")):
-            if file.is_file() and file.suffix in {".md", ".json"}:
+            if file.is_file() and file.suffix in {".md", ".json", ".py"}:
                 package.write(file, file.relative_to(source.parent))
     print(destination)
 

@@ -111,6 +111,8 @@ When the user asks for images of the built model, use the installed `fusion-rend
 
 When the user asks for a video, exploded view, assembly sequence, or camera walkthrough, use the installed `fusion-animation` skill. Pass along the model revision, configuration, component names and validation status. Preserve the assembled model and verify the storyboard and exported video when available.
 
+When the user requests Blender output, use the installed blender-product-rendering skill. Pass along the model revision, named components, units, known finishes, and desired shots. Use the local Blender Reference Index to choose examples for hero, texture, or exploded views.
+
 ## Operational principles
 
 Preserve original source files. Work on separate versions when making significant modifications.

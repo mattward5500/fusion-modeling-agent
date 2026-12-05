@@ -26,6 +26,12 @@ Install [fusion-rendering-skill.zip](fusion-rendering-skill.zip) as a second Cla
 
 After the model handoff, ask Claude for the views and finish you want. For example, “Render the current speaker revision in matte charcoal. Show the grille and controls in a three-quarter view and the ports in a rear view.” The [rendering skill](skills/fusion-rendering/SKILL.md) covers scene setup, local Fusion rendering, and image review. When the session cannot render, it provides settings for an operator and marks execution pending.
 
+## Render in Blender
+
+Install [blender-product-rendering-skill.zip](blender-product-rendering-skill.zip) as a Claude Skill. In Claude Code, copy the [skill folder](skills/blender-product-rendering/) into .claude/skills/. Rebuild the ZIP with python3 tools/package_skill.py blender-product-rendering.
+
+Give the session access to Blender, the model, and your local 02_Blender_References folder. The skill reads Blender_Reference_Index.md and chooses examples for each shot. Ask for a studio hero, a material close-up, or an exploded still. It prepares an editable scene and runs Blender locally when available. The source examples are kept in the local library.
+
 ## Animate a completed model
 
 Install [fusion-animation-skill.zip](fusion-animation-skill.zip) as its own Claude Skill, or run `python3 tools/package_skill.py fusion-animation` to rebuild the ZIP. For Claude Code, copy the [animation skill folder](skills/fusion-animation/) to `.claude/skills/`.
