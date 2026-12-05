@@ -105,13 +105,9 @@ Provide:
 - Outstanding risks and unresolved assumptions.
 - References used during modeling.
 
-## Optional rendering and animation handoff
+## Optional Blender rendering and animation handoff
 
-When the user asks for images of the built model, use the installed `fusion-rendering` skill. Pass along the model revision, configuration, validation status and any known finish requirements. Render from that revision or a separate visual copy and confirm what was actually exported.
-
-When the user asks for a video, exploded view, assembly sequence, or camera walkthrough, use the installed `fusion-animation` skill. Pass along the model revision, configuration, component names and validation status. Preserve the assembled model and verify the storyboard and exported video when available.
-
-When the user requests Blender output, use the installed blender-product-rendering skill. Pass along the model revision, named components, units, known finishes, and desired shots. Use the local Blender Reference Index to choose examples for hero, texture, or exploded views. Route photorealistic exploded videos requested in Blender to this skill and native Fusion storyboard videos to fusion-animation.
+When the user asks for stills or videos of the built model, use the installed `blender-product-rendering` skill. Pass along the Fusion revision, configuration, named components, units, validation status, finishes, and requested shots. Use the local Blender Reference Index to select examples. Preserve the assembled CAD model, stage visual changes in Blender, and confirm which images or videos were exported.
 
 ## Operational principles
 

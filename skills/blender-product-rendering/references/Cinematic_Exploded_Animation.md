@@ -1,6 +1,6 @@
 # Cinematic exploded animation
 
-Use this option when the user requests a cinematic exploded sequence in Blender. Retain the still-render workflow for look development and use the already approved materials and studio rig where applicable. Fusion remains the source of part dimensions and assembly placement.
+Use this option for Blender product videos, including cinematic exploded sequences, assembly sequences, and camera walkthroughs. Retain the still-render workflow for look development and use the already approved materials and studio rig where applicable. Fusion remains the source of part dimensions and assembly placement.
 
 ## Stage the model and action
 
@@ -8,6 +8,8 @@ Use this option when the user requests a cinematic exploded sequence in Blender.
 - Save an editable animation copy with distinct, named component groups. Record or preserve the assembled pose at the first frame. Parent moving groups to suitable controls while keeping their assembled world transforms. Avoid shared transform edits that also move the original scene. Keep the main chassis fixed unless the shot calls for moving the whole product.
 - Plan each beat with time range, camera, focal point, moving group, axis or pivot, and clearance assumptions. Keyframe start and end poses with controlled ease-in and ease-out. Check intermediate frames for overshoot, intersections, detached fasteners, clipped geometry, and hierarchy errors. Stage conceptual separation only when clearly labeled as illustrative. Validate service paths separately when the video claims to demonstrate them.
 - Give each action room to read. Hold the camera steady during the busiest motion, then use a modest orbit to reveal mounting details. Use selective depth of field for the opening detail and enough depth of field to read the complete exploded assembly. Check that motion blur preserves the visibility of small hardware.
+
+For an assembly video, set the opening pose to exploded and keyframe the actual installation order. Recheck part paths and camera timing if reversing a disassembly. For a camera walkthrough, keep the product assembled and animate the view and focus across the requested features.
 
 ## Proposed first speaker cut
 

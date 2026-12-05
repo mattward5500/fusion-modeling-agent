@@ -20,23 +20,11 @@ For live CAD work, install and open Fusion, enable the Autodesk Fusion MCP Serve
 
 You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** Claude uses that brief to search before it asks for design geometry. See [Modeling Workflow](skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
 
-## Render a completed model
+## Render and animate in Blender
 
-Install [fusion-rendering-skill.zip](fusion-rendering-skill.zip) as a second Claude Skill, or run `python3 tools/package_skill.py fusion-rendering` to rebuild the ZIP. For Claude Code, run `cp -R skills/fusion-rendering .claude/skills/` after the setup above.
+Install [blender-product-rendering-skill.zip](blender-product-rendering-skill.zip) in Claude. For Claude Code, copy the [skill folder](skills/blender-product-rendering/) to `.claude/skills/`. Rebuild the ZIP with `python3 tools/package_skill.py blender-product-rendering`.
 
-After the model handoff, ask Claude for the views and finish you want. For example, “Render the current speaker revision in matte charcoal. Show the grille and controls in a three-quarter view and the ports in a rear view.” The [rendering skill](skills/fusion-rendering/SKILL.md) covers scene setup, local Fusion rendering, and image review. When the session cannot render, it provides settings for an operator and marks execution pending.
-
-## Render in Blender
-
-Install [blender-product-rendering-skill.zip](blender-product-rendering-skill.zip) as a Claude Skill. In Claude Code, copy the [skill folder](skills/blender-product-rendering/) into .claude/skills/. Rebuild the ZIP with python3 tools/package_skill.py blender-product-rendering.
-
-Give the session access to Blender, the model, and your local 02_Blender_References folder. The skill reads Blender_Reference_Index.md and chooses examples for each shot. Ask for a studio hero, a material close-up, an exploded still, or a cinematic exploded animation. It prepares an editable scene and runs Blender locally when available. The source examples are kept in the local library.
-
-## Animate a completed model
-
-Install [fusion-animation-skill.zip](fusion-animation-skill.zip) as its own Claude Skill, or run `python3 tools/package_skill.py fusion-animation` to rebuild the ZIP. For Claude Code, copy the [animation skill folder](skills/fusion-animation/) to `.claude/skills/`.
-
-After the model handoff, ask for an exploded view, assembly sequence, or camera walkthrough. For example, “Make an eight-second exploded view of the current speaker. Keep the chassis fixed, remove the rear cover, and reveal the PCB and driver.” The [animation skill](skills/fusion-animation/SKILL.md) plans the storyboard, checks Fusion's available controls, and verifies the video if it can publish. If execution is unavailable, it delivers the timed storyboard with publishing pending.
+Give the session access to Blender, the model, and your local `02_Blender_References` folder. After modeling in Fusion, use the Blender skill for studio stills, texture close-ups, exploded views, assembly animations, and camera walkthroughs. It reads the reference index, prepares an editable scene, and renders locally when available.
 
 ## Find and retrieve a model
 

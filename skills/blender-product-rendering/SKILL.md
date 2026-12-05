@@ -1,6 +1,6 @@
 ---
 name: blender-product-rendering
-description: Render existing product models in Blender for studio hero shots, texture close-ups, exploded assembly stills, and cinematic exploded animations. Deliver editable Blender scenes and verified image or video exports.
+description: Render existing product models in Blender for studio hero shots, texture close-ups, exploded assembly stills, and product videos including cinematic exploded animations, assembly sequences, and camera walkthroughs. Deliver editable Blender scenes and verified image or video exports.
 ---
 
 # Render a product in Blender
