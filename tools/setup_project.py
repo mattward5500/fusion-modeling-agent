@@ -60,7 +60,7 @@ def main():
         (ROOT / relative).mkdir(parents=True, exist_ok=True)
 
     skills = ROOT / ".claude" / "skills"
-    for name in ("fusion-modeling", "blender-product-rendering"):
+    for name in ("fusion-modeling", "blender-product-rendering", "fusion-rendering"):
         if not (skills / name / "SKILL.md").is_file():
             parser.exit(1, f"Project skill missing: {name}. Use a fresh checkout or repository archive.\n")
         print(f"Project skill ready: {name}")
@@ -69,13 +69,17 @@ def main():
     mac_blender = Path("/Applications/Blender.app/Contents/MacOS/Blender")
     if not blender and mac_blender.is_file():
         blender = str(mac_blender)
-    print(f"Blender: {blender}" if blender else "Blender: executable not found. Install Blender or add it to PATH.")
+    print(f"Blender: {blender}" if blender else "Blender: executable not found. Fusion Rendering can produce stills.")
     print(f"Archive extraction: {shutil.which('bsdtar') or 'bsdtar not found; use a 7z archive utility.'}")
     print("Fusion: open a design, enable the Autodesk Fusion MCP Server, and approve it in Claude Code.")
     print("Fusion connectivity is checked from the Claude session.")
 
     if args.offline:
         print("Offline setup complete; starter asset downloads skipped.")
+        return
+
+    if not blender:
+        print("Local setup ready for Fusion stills; Blender starter downloads skipped. Rerun after installing Blender.")
         return
 
     assets = json.loads((ROOT / "tools" / "starter_assets.json").read_text(encoding="utf-8"))

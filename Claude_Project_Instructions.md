@@ -105,9 +105,9 @@ Provide:
 - Outstanding risks and unresolved assumptions.
 - References used during modeling.
 
-## Optional Blender rendering and animation handoff
+## Optional rendering and animation handoff
 
-When the user asks for stills or videos of the built model, use the installed `blender-product-rendering` skill. Pass along the Fusion revision, configuration, named components, units, validation status, finishes, and requested shots. Use the local Blender Reference Index to select examples. Preserve the assembled CAD model, stage visual changes in Blender, and confirm which images or videos were exported.
+Use `blender-product-rendering` as the default for stills and videos. When Blender is unavailable and the user wants a still, use `fusion-rendering` with Fusion's Render workspace or documented local API. Use the Fusion fallback as well when the user explicitly asks for Fusion stills. If a video is requested without Blender, provide the timed storyboard and mark rendering pending. Pass along the Fusion revision, configuration, named components, units, validation status, finishes, and requested shots. Use relevant examples from the local reference library. Preserve the assembled CAD model, stage visual changes in a working copy, and confirm which images or videos were exported.
 
 ## Operational principles
 

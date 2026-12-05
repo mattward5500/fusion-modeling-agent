@@ -25,6 +25,6 @@ Give Claude access to the local catalog or start with the repository shortlist. 
 
 ## 2. Blender scenes, materials, and animation references
 
-Use the [Blender Reference Index](02_Blender_References/Blender_Reference_Index.md) for the publisher links, download steps, and destination folders. The [one-link setup](README.md#set-up-from-the-github-link) downloads the 2K Terlenka material, Studio Small 08 HDRI, and Boom Box practice model. Add an editable studio scene or 4K textures from the index if useful. The index also lists visual references for fabric close-ups and exploded animations.
+Use the [Blender Reference Index](02_Blender_References/Blender_Reference_Index.md) for the publisher links, download steps, and destination folders. The [one-link setup](README.md#set-up-from-the-github-link) downloads three starter assets when Blender is available: the 2K Terlenka material, the Studio Small 08 HDRI, and the Boom Box practice model. Add an editable studio scene or 4K textures from the index if useful. The index also lists visual references for fabric close-ups and exploded animations.
 
 Keep the index and downloaded files together under `02_Blender_References/` and give Claude access to that folder when running the Blender skill. If you use a separate project directory, copy the index into its `02_Blender_References/` folder and preserve the relative paths. Keep original reference scenes intact and save renders in a separate working scene.
