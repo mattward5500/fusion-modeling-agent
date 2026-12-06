@@ -16,6 +16,8 @@ Use `PASS`, `FAIL`, `NOT_RUN`, or `N/A` with a reason. A pass needs evidence aga
 | V10 | Physical performance | Compare structural, thermal, acoustic, sealing or durability evidence with required test conditions. Record assumptions, load cases, material data, and any prototype test or simulation results. |
 | V11 | Export and reopen | Reopen the native deliverable or verify linked assembly dependencies. Reimport the exchange file when needed and confirm units, geometry and expected coverage. Review drawings against the released model. |
 
+For parametric rebuilds, verify that the final design has no Form (T-spline), base feature, mesh, or imported freeform bodies. Flex outer-form drivers and overall size, then verify recompute and internal fit. Measure and report shell deviation against the freeform reference where one was supplied. Record any explicitly requested shape-only exception.
+
 ## Evidence record for each check
 
 | Field | Record |

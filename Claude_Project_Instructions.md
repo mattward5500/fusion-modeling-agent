@@ -65,7 +65,7 @@ Use Phase 0 to select files worth retrieving. Use Phase 2 to review selected fil
 ### Phase 4 — Model construction
 Use available Fusion MCP and API tools to construct the model.
 
-Prefer native parametric features wherever practical. Use freeform and surface modeling where required to preserve complex design intent.
+Use native parametric features for all final geometry, including the outer shell. Use freeform, mesh, and imported source bodies as visual references. Rebuild the exterior with named drivers and parametric surfaces. If a surface cannot be rebuilt parametrically, stop and explain the blocker. Use non-parametric final geometry only when the user explicitly requests a quick freeform or shape-only model.
 
 Incorporate appropriate:
 - Shells and wall thicknesses
