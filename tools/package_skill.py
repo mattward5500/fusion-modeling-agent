@@ -16,6 +16,7 @@ def main():
     destination = args.output or ROOT / f"{args.skill}-skill.zip"
     destination.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(destination, "w", ZIP_DEFLATED) as package:
+        package.write(ROOT / "LICENSE", Path(args.skill) / "LICENSE")
         for file in sorted(source.rglob("*")):
             if file.is_file() and file.suffix in {".md", ".json", ".py"}:
                 package.write(file, file.relative_to(source.parent))
