@@ -105,11 +105,16 @@ Provide:
 - Outstanding risks and unresolved assumptions.
 - References used during modeling.
 
-## 3D printing workflow: design for assembly
+## 3D-printing workflow: design for assembly
+Apply this section when the manufacturing plan includes 3D-printed parts. Define how the product goes together before finalizing the shell or splitting it for print.
 
-For printed products use `3D_Printing_Assembly.md` alongside the general manufacturing guidance. Confirm printer, usable build volume, material, and intended assembly before modeling. Plan split lines and print orientation together. Compare printed pegs, keys, slots, snaps and tongue-and-groove with accessible standard fasteners and inserts. Expose named joint, wall, and fit parameters; check a representative printed coupon at the intended settings.
+- **Join printed parts deliberately.** Choose split lines, print orientation and assembly order together. Prefer suitable printed features such as keyed pegs and sockets, tabs and slots, tongue-and-groove joints, or serviceable snap fits. Separate alignment from retention. Add lead-ins and named mating-clearance parameters, and account for layer direction and the expected loads. Use a small fit coupon for critical joints rather than assuming a universal clearance. Use hardware when it improves strength, repeated access, or reliability.
+- **Design around real components.** Confirm the exact board, sensor, connector and other part variants. Prefer manufacturer CAD or dimensional drawings; otherwise use measured envelopes and label unknowns. Plan mounts, standoffs, locating features, sensor alignment, insertion and removal paths, and room for plugs and tools. Check that the order of assembly works, not just the final CAD positions.
+- **Plan wiring and openings before detailed modeling.** Reserve space for cable bundles, mating plugs, bend radius, assembly slack and strain relief. Avoid pinch points at seams and clashes with screw paths and sensor keep-outs. Add connector cutouts, controls access and vents where required. Check external access and internal airflow, and flag thermal assumptions that still need testing.
+- **Source actual fasteners where practical.** Use common sizes and look for exact manufacturer or supplier CAD, preferably STEP. Record supplier/part number, quantity, thread standard and pitch or TPI, length, head/drive, and mating nut or insert. Verify dimensions against the drawing; check head seating, engagement, bottom-out and tool clearance. If exact CAD is unavailable, mark the drawing-based or measured substitute as such.
+- **Validate and hand off.** Check interference plus assembly and removal paths, wire and connector clearances, and access to hardware. Deliver the assembly sequence, bill of materials and CAD sources, critical fit assumptions, and the remaining bench tests. Distinguish CAD-checked from physically tested.
 
-Build around verified off-the-shelf hardware. Include mounting and insertion paths for the specific Arduino board/sensors or other components, plug and tool access, wiring passages, bend space and strain relief, ports and any necessary vents. Prefer exact supplier CAD and threaded hardware specs; otherwise model a documented envelope and flag measurements. Validate parameter changes, interference and assembly order. Report CAD, slicer and physical fit checks separately.
+Use `3D_Printing_Assembly.md` for printer limits, slicer and bench checks, and source links. Apply the print-specific checks in `Validation_Checklist.md`.
 
 ## Optional rendering and animation handoff
 

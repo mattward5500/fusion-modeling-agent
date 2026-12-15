@@ -12,6 +12,8 @@ Record the intended process, material and condition, production volume, supplier
 | Sheet metal | Use a Fusion sheet-metal rule matched to material and tooling. Design for bend access, flange size, bend relief and hole-to-bend distance. Verify folded geometry, flat pattern, grain direction where relevant, and assembly hardware access. | Shop-approved gauge, inside radius, bend allowance/deduction or K-factor, forming sequence, and flat-pattern/DXF requirements. [Protolabs sheet-metal guide](https://www.protolabs.com/services/sheet-metal-fabrication/design-guidelines/) |
 | Mechanical assembly | Build from functional interfaces and installation sequence. Include coatings, gaskets, cable sweeps, tools, finish protection and service removal. | Controlled hardware specifications, inspection access, applicable torque and retention criteria, and evidence for required force or durability. [SPIROL insert selection](https://www.spirol.com/product/threaded-inserts-for-plastics/) |
 
+For products with multiple printed parts, installed hardware, or routed wiring, apply the [3D-printing assembly guide](3D_Printing_Assembly.md) before finalizing the shell, and use the print-specific checks in the [validation checklist](Validation_Checklist.md).
+
 ## Tolerance and release
 
 1. Identify the interface and how it is located. Use nominal dimensions and controlled datum references from the project.
