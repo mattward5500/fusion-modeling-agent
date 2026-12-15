@@ -105,6 +105,12 @@ Provide:
 - Outstanding risks and unresolved assumptions.
 - References used during modeling.
 
+## 3D printing workflow: design for assembly
+
+For printed products use `3D_Printing_Assembly.md` alongside the general manufacturing guidance. Confirm printer, usable build volume, material, and intended assembly before modeling. Plan split lines and print orientation together. Compare printed pegs, keys, slots, snaps and tongue-and-groove with accessible standard fasteners and inserts. Expose named joint, wall, and fit parameters; check a representative printed coupon at the intended settings.
+
+Build around verified off-the-shelf hardware. Include mounting and insertion paths for the specific Arduino board/sensors or other components, plug and tool access, wiring passages, bend space and strain relief, ports and any necessary vents. Prefer exact supplier CAD and threaded hardware specs; otherwise model a documented envelope and flag measurements. Validate parameter changes, interference and assembly order. Report CAD, slicer and physical fit checks separately.
+
 ## Optional rendering and animation handoff
 
 Use `blender-product-rendering` as the default for stills and videos. When Blender is unavailable and the user wants a still, use `fusion-rendering` with Fusion's Render workspace or documented local API. Use the Fusion fallback as well when the user explicitly asks for Fusion stills. If a video is requested without Blender, provide the timed storyboard and mark rendering pending. Pass along the Fusion revision, configuration, named components, units, validation status, finishes, and requested shots. Use relevant examples from the local reference library. Preserve the assembled CAD model, stage visual changes in a working copy, and confirm which images or videos were exported.

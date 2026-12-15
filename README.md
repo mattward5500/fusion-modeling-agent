@@ -1,31 +1,31 @@
-# Fusion Modeling & Engineering Agent
+# Fusion Modeling & Engineering Agent: 3D Printing
 
 An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The Assembly Catalog lets you narrow a project to a few reference models before importing geometry.
 
 **Following the video?** The [v0.1.0 Video companion release](https://github.com/mattward5500/fusion-modeling-agent/releases/tag/v0.1.0) preserves the tutorial version and includes the three skill ZIPs.
 
-## Set up from the GitHub link
+**This branch adds design for printed assembly.** Start with the [3D printing and prototype assembly guide](.claude/skills/fusion-modeling/references/3D_Printing_Assembly.md) for split parts, printed joints, real hardware, wiring paths, vents, and fit checks.
 
-In a **local Claude Code session** with Git and Python 3.9 or newer, paste:
+## Set up this branch in Claude
 
-> Set up https://github.com/mattward5500/fusion-modeling-agent on this computer. Follow the repository's setup steps, download the starter Blender references, and check what I still need to enable in Fusion.
+**Best for actual CAD: local Claude Code.** Paste this into a Claude Code session that can access your filesystem and run Git:
 
-Claude can use your existing checkout or clone the repository into a folder you can access. If your session starts elsewhere, open the checkout as the active project so Claude Code loads the included instructions and skills. If you prefer to run setup yourself:
+> Set up the 3d-printing branch from https://github.com/mattward5500/fusion-modeling-agent/tree/3d-printing in a new project folder. Use that branch, not main. Read its README and CLAUDE.md. Prepare the project without optional downloads, then tell me what I need to enable in Autodesk Fusion. Don't install apps, edit my Fusion files, or switch an existing checkout with uncommitted changes.
+
+A local Claude Code session can clone and prep the files with your approvals. Open the checkout as the active project so it loads `CLAUDE.md` and the included skills. If it can't perform setup from your current session, use these commands:
 
 ```sh
-git clone https://github.com/mattward5500/fusion-modeling-agent.git
-cd fusion-modeling-agent
-python3 tools/setup_project.py
+git clone --branch 3d-printing --single-branch https://github.com/mattward5500/fusion-modeling-agent.git fusion-modeling-3d-printing
+cd fusion-modeling-3d-printing
+python3 tools/setup_project.py --offline
 claude
 ```
 
-The checkout already contains **Fusion Modeling**, **Blender Product Rendering**, **Fusion Rendering** for fallback stills, the project instructions, the starter Assembly Catalog, and the Fusion MCP configuration. The setup command creates the local working folders. When Blender is available, setup downloads about 66 MB of CC0 references: Terlenka fabric, a studio HDRI, and an importable radio model. It verifies the files and reuses them on subsequent runs. Add `--offline` to set up without downloads. [Claude Code project skills](https://code.claude.com/docs/en/skills#choose-where-skills-load) · [Claude project instructions in a checkout](https://code.claude.com/docs/en/memory)
+Install and sign in to Autodesk Fusion separately. Open a scratch design, enable Fusion's local MCP server in **Preferences → General → API**, and approve its connection in Claude Code. Verify live access with a scratch design before writing to anything important. Blender and its optional reference downloads aren't needed for the print-modeling workflow. [Autodesk Fusion MCP setup](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html) · [Claude Code project instructions](https://code.claude.com/docs/en/memory)
 
-**One-time app setup.** Install and sign in to Fusion, open a design, then enable **Preferences → General → API → Fusion MCP Server**. Claude Code asks you to approve the project connection to Fusion's default local port when you open the checkout. Install Blender for the full visualization workflow. If setup cannot find Blender, it skips the starter Blender downloads and you can render stills in Fusion. After connecting, test Fusion on a scratch document. [Autodesk connection instructions](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html) · [Blender downloads](https://www.blender.org/download/)
+**Regular Claude chat:** Paste the branch link and ask Claude to read the README and the 3D-printing guide. This can load reference context when web or GitHub access is available; it does not create a permanent Claude Project, install skills automatically, or connect to Fusion on your Mac.
 
-**Using Claude in a browser?** You can still give Claude the link and follow its setup guidance. To configure a Claude Project, paste [Claude Project Instructions](Claude_Project_Instructions.md) into **Set project instructions**, upload the seven [context files](.claude/skills/fusion-modeling/references/), and optionally install the [modeling ZIP](fusion-modeling-skill.zip), [Blender ZIP](blender-product-rendering-skill.zip), or [Fusion still-render fallback ZIP](fusion-rendering-skill.zip) via **Customize → Skills**. Use a local session or a connected desktop tool for Fusion and Blender execution. [Claude Project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) · [Claude Skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-
-**Following the tutorial?** The [reference download guide](Reference_Downloads.md) links to editable Blender studio scenes, animation examples, and optional Autodesk CAD batches. The Autodesk batch is only needed when you choose to retrieve a model from it.
+**Persistent Claude Project:** Create a Project, paste [Claude Project Instructions](Claude_Project_Instructions.md) into Project Instructions, and add the files in [modeling references](.claude/skills/fusion-modeling/references/) as Project Knowledge. If Claude's GitHub picker can't select the branch, download the [3d-printing branch ZIP](https://github.com/mattward5500/fusion-modeling-agent/archive/refs/heads/3d-printing.zip), extract it, and upload those files manually. To package the updated optional modeling Skill yourself, run `python3 tools/package_skill.py fusion-modeling --output fusion-modeling-3d-printing-skill.zip` in the checkout and upload that ZIP through Claude's Skills settings. The older v0.1.0 companion ZIPs are unchanged and do not contain this branch's additions. [Claude's GitHub integration](https://support.claude.com/en/articles/10167454-use-the-github-integration)
 
 ## Start a modeling job
 
