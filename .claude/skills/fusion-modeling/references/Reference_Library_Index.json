@@ -67,7 +67,8 @@
       "url": "https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md",
       "status": "verified_source",
       "checked_on": "2026-12-04",
-      "scope": "Non-commercial research only. Entire dataset redistribution is prohibited. Sharing portions or modifications is conditional. Review terms before sharing data, including hosted uploads. Preserve applicable attribution and consult dataset citations. Review tool code terms separately."
+      "scope": "Optional Autodesk data for non-commercial research only. Obtain only through Autodesk's official GitHub instructions; the agent and AiD do not distribute it. Review Autodesk's separate license before sharing assets or derived data.",
+      "official_source": "https://github.com/AutodeskAILab/Fusion360GalleryDataset"
     }
   ],
   "references": [
@@ -436,5 +437,6 @@
       "native_timeline": null,
       "engineering_validation": "not_assessed"
     }
-  ]
+  ],
+  "default_reference_id": "aid-cad-reference-library"
 }

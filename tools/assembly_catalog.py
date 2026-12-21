@@ -13,7 +13,6 @@ ARCHIVE = re.compile(r"a1\.0\.0_(0[0-9]|10)\.7z")
 ASSEMBLY = re.compile(r"[0-9]+_[0-9a-f]{8}")
 MEMBERS = dict(preview="assembly.png", step="assembly.step",
                metadata="assembly.json", smt="assembly.smt")
-BASE_URL = "https://fusion-360-gallery-dataset.s3-us-west-2.amazonaws.com/assembly/a1.0.0"
 
 
 def batch_number(archive):
@@ -67,7 +66,9 @@ def index(args):
         raise ValueError("No numbered Autodesk Assembly archives in that folder.")
     lines = ["# Local Fusion Assembly Catalog", "",
              "Generated from local archive metadata. Inspect previews to confirm product matches. "
-             "Autodesk limits dataset use to non-commercial research.", "",
+             "Optional dataset for non-commercial research only. Obtain archives through "
+             "[Autodesk\'s GitHub](https://github.com/AutodeskAILab/Fusion360GalleryDataset) and follow its "
+             "[separate license](https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md).", "",
              "| Batch | Assembly ID | Source title | Tags | Component and body names |",
              "|---|---|---|---|---|"]
     for archive in archives:
