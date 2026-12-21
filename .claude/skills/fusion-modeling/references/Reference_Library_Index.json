@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-21",
   "purpose": "Seed catalog for Claude Fusion parametric design and engineering. It contains references, not CAD assets.",
   "status_definitions": {
     "verified_source": "Primary source and stated scope reviewed. Asset, permissions for the specific job, and local runtime may still require checks.",
@@ -16,7 +16,7 @@
     "lookup": [
       "Confirm job-specific permission.",
       "Filter by operation, part/interface category and fidelity required.",
-      "Review three to five assets where available against source metadata and geometry.",
+      "Review up to three relevant assets; verify intended use before opening geometry.",
       "Record reference IDs, decisions and validation gaps."
     ],
     "record_fields": {
@@ -54,6 +54,14 @@
   },
   "licenses": [
     {
+      "id": "cc-by-nc-4.0",
+      "title": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "url": "https://github.com/mattward5500/aid-cad-reference-library/blob/main/LICENSE-NOTICE.md",
+      "status": "verified_source",
+      "checked_on": "2026-12-21",
+      "scope": "Original AiD CAD library materials only. Noncommercial reuse with attribution; commercial use requires separate permission. The Fusion agent's MIT license does not cover this separate library."
+    },
+    {
       "id": "gallery-data",
       "title": "Fusion 360 Gallery Dataset License",
       "url": "https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md",
@@ -63,6 +71,37 @@
     }
   ],
   "references": [
+    {
+      "id": "aid-cad-reference-library",
+      "title": "AiD CAD Reference Library",
+      "kind": "original_cad_reference_library",
+      "url": "https://github.com/mattward5500/aid-cad-reference-library",
+      "status": "verified_source",
+      "checked_on": "2026-12-21",
+      "intended_use": "Default reference for eligible noncommercial projects. Search the index and open up to three relevant model entries. Inspect STEP as reference and rebuild parametric features natively in Fusion.",
+      "release": "v0.1.1",
+      "published_counts": {
+        "models": 100
+      },
+      "tags": [
+        "assemblies",
+        "enclosures",
+        "functional features",
+        "organic surfacing",
+        "printed joinery"
+      ],
+      "license_id": "cc-by-nc-4.0",
+      "sample_status": "Source CAD validation and exchange packaging checked; native Fusion rebuild and direct STEP import not verified.",
+      "index_url": "https://github.com/mattward5500/aid-cad-reference-library/blob/v0.1.1/index.json",
+      "acquisition_url": "https://github.com/mattward5500/aid-cad-reference-library/releases/tag/v0.1.1",
+      "representations": [
+        "STEP",
+        "3MF",
+        "PNG",
+        "Markdown",
+        "JSON"
+      ]
+    },
     {
       "id": "gallery-reconstruction",
       "title": "Fusion 360 Gallery Reconstruction",

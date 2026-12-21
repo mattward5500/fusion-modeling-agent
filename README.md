@@ -1,6 +1,6 @@
 # Fusion Modeling & Engineering Agent
 
-An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The Assembly Catalog lets you narrow a project to a few reference models before importing geometry.
+An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The AiD CAD Reference Library helps you find a few relevant examples before importing geometry.
 
 **Following the video?** The [v0.1.0 Video companion release](https://github.com/mattward5500/fusion-modeling-agent/releases/tag/v0.1.0) preserves the tutorial version and includes the three skill ZIPs.
 
@@ -25,12 +25,12 @@ The checkout already contains **Fusion Modeling**, **Blender Product Rendering**
 
 **Using Claude in a browser?** You can still give Claude the link and follow its setup guidance. To configure a Claude Project, paste [Claude Project Instructions](Claude_Project_Instructions.md) into **Set project instructions**, upload the seven [context files](.claude/skills/fusion-modeling/references/), and optionally install the [modeling ZIP](fusion-modeling-skill.zip), [Blender ZIP](blender-product-rendering-skill.zip), or [Fusion still-render fallback ZIP](fusion-rendering-skill.zip) via **Customize → Skills**. Use a local session or a connected desktop tool for Fusion and Blender execution. [Claude Project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) · [Claude Skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
-**Following the tutorial?** The [reference download guide](Reference_Downloads.md) links to editable Blender studio scenes, animation examples, and optional Autodesk CAD batches. The Autodesk batch is only needed when you choose to retrieve a model from it.
+**Looking for CAD examples?** The [reference download guide](Reference_Downloads.md) starts with the AiD library. It also preserves the original tutorial's Autodesk lookup and links to Blender examples.
 
 ## Start a modeling job
 
 1. Describe the product, what it needs to do, and any fixed size or hardware constraints. If you start without a brief, Claude asks what you want to model.
-2. Claude checks the Assembly Catalog and recommends up to three models or components, with batch numbers, IDs, and the files to retrieve.
+2. Claude checks the AiD CAD Reference Library for eligible noncommercial work and recommends up to three examples by model ID. No bulk download is needed to search.
 3. Give Claude a sketch or open an existing Fusion freeform model. Claude uses it to define the design intent, plan editable features, and build and validate the design when live Fusion access is available.
 
 You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** Claude uses that brief to search before it asks for design geometry. See [Modeling Workflow](.claude/skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
@@ -47,7 +47,13 @@ Use the [Fusion Rendering fallback](.claude/skills/fusion-rendering/) for hero i
 
 ## Find and retrieve a model
 
-Start with the [Assembly Catalog](catalog/Fusion_Assembly_Catalog.md). Its starter shortlist contains the most relevant reviewed examples from batches 00–10 for speaker and electronics-enclosure projects. Use the catalog and helper from the repository root.
+Start with the [AiD CAD Reference Library](https://github.com/mattward5500/aid-cad-reference-library) for eligible noncommercial projects. Search the [versioned index](https://github.com/mattward5500/aid-cad-reference-library/blob/v0.1.1/index.json) by product, feature or interface; pick up to three relevant examples and report their model IDs and what each teaches. Read the selected build notes and reference metadata first. Download [the model ZIP](https://github.com/mattward5500/aid-cad-reference-library/releases/tag/v0.1.1) only when you need STEP geometry. Treat STEP as reference, not editable Fusion history; rebuild with native features and validate the dimensions and fixed interfaces after a parameter change. If the license does not fit or access is unavailable, use user-owned or otherwise appropriately licensed references, or continue from the brief.
+
+The original AiD library is separate from this MIT-licensed agent. Its models are [CC BY-NC 4.0](https://github.com/mattward5500/aid-cad-reference-library/blob/main/LICENSE-NOTICE.md); do not reuse them commercially without separate permission.
+
+### Original tutorial: Autodesk Assembly Catalog
+
+If you need the original tutorial model and have an eligible local archive, start with the [Assembly Catalog](catalog/Fusion_Assembly_Catalog.md). Its starter shortlist contains the most relevant reviewed examples from batches 00–10 for speaker and electronics-enclosure projects. Use the catalog and helper from the repository root.
 
 ```sh
 python3 tools/assembly_catalog.py search speaker grille
@@ -71,7 +77,7 @@ The index reads assembly metadata and leaves other members in their archives. It
 
 ## Example request
 
-> Find a compact Bluetooth speaker enclosure with two driver positions, a service panel and accessible controls. Give me up to three Assembly Catalog references with batch numbers and IDs. Then propose a Fusion feature plan with editable baffle thickness, driver spacing, and rear panel clearance.
+> Find a compact Bluetooth speaker enclosure with two driver positions, a service panel and accessible controls. Give me up to three eligible AiD references by model ID, or use my own CAD if this is for commercial work. Then propose a Fusion feature plan with editable baffle thickness, driver spacing, and rear panel clearance.
 
 ## Dataset use
 

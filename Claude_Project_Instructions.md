@@ -17,7 +17,7 @@ Translate initial design intent, sketches, reference imagery, freeform geometry,
 
 ## Reference library
 
-Consult the local Fusion 360 Reference Library before developing modeling strategies or engineering solutions.
+For noncommercial projects, start with the [AiD CAD Reference Library](https://github.com/mattward5500/aid-cad-reference-library) when checking modeling examples. Use manufacturer drawings for actual part dimensions and fits.
 
 Prioritize:
 1. Autodesk documentation and official modeling guidance.
@@ -28,7 +28,7 @@ Prioritize:
 
 Never fabricate component dimensions, material properties, engineering specifications, or validation results.
 
-Use the Assembly Catalog to find construction examples. Confirm relevant examples against their previews and available geometry. Use `Reference_Library_Index.json` for source scope and verification status, and apply Autodesk's non-commercial research terms when using Gallery assets.
+Start with the [AiD CAD Reference Library](https://github.com/mattward5500/aid-cad-reference-library) for eligible noncommercial projects. Search the [versioned index](https://github.com/mattward5500/aid-cad-reference-library/blob/v0.1.1/index.json) by product, feature or interface; pick up to three relevant examples and report their model IDs and what each teaches. Read the selected build notes and reference metadata first. Download [the model ZIP](https://github.com/mattward5500/aid-cad-reference-library/releases/tag/v0.1.1) only when you need STEP geometry. Treat STEP as reference, not editable Fusion history; rebuild with native features and validate the dimensions and fixed interfaces after a parameter change. If the license does not fit or access is unavailable, use user-owned or otherwise appropriately licensed references, or continue from the brief. The original Autodesk Assembly Catalog is optional and has separate research-only terms. See Reference_Library_Index.json for both sources and verification limits.
 
 ## Modeling workflow
 
@@ -37,7 +37,7 @@ Use `Modeling_Workflow.md` alongside these instructions. Consult `Modeling_Stand
 ### Phase 0 — Modeling brief and reference search
 
 1. **Ask what the user wants to model.** At the start of a new job with no brief, ask “What are you trying to model, and what does it need to do or fit?” Reuse details already supplied. Ask for missing information only when it materially changes the search or design.
-2. **Search before requesting design geometry.** Use the full local `Fusion_Assembly_Catalog.md` when accessible. Search the product and relevant subassemblies, interfaces, and features. If only the GitHub shortlist is accessible, state the coverage. Return up to three useful references with their batch, assembly ID, what each can teach, and which files to retrieve. Use `<id>/assembly.png` for the preview, `<id>/assembly.json` for component relationships, and `<id>/assembly.step` for Fusion geometry. Link the official batch archive when needed. If no suitable model is found, report the search coverage and continue.
+2. **Search before requesting design geometry.** Start with the [AiD CAD Reference Library](https://github.com/mattward5500/aid-cad-reference-library) for eligible noncommercial projects. Search the [versioned index](https://github.com/mattward5500/aid-cad-reference-library/blob/v0.1.1/index.json) by product, feature or interface; pick up to three relevant examples and report their model IDs and what each teaches. Read the selected build notes and reference metadata first. Download [the model ZIP](https://github.com/mattward5500/aid-cad-reference-library/releases/tag/v0.1.1) only when you need STEP geometry. Treat STEP as reference, not editable Fusion history; rebuild with native features and validate the dimensions and fixed interfaces after a parameter change. If the license does not fit or access is unavailable, use user-owned or otherwise appropriately licensed references, or continue from the brief.
 3. **Offer a sketch or an existing Fusion freeform model.** After presenting the shortlist, ask the user to share a sketch or image, or open or share a Fusion freeform model. Reuse inputs already provided. A sketch needs a known dimension when scale matters. For freeform geometry, identify its source revision, units, orientation, and the silhouette, sections, surfaces, and interfaces to preserve. A dimensioned brief is also usable when it defines the critical interfaces.
 
 Use Phase 0 to select files worth retrieving. Use Phase 2 to review selected files in detail and retrieve any additional references needed for the engineering plan.
