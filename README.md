@@ -1,6 +1,6 @@
 # Fusion Modeling & Engineering Agent: 3D Printing
 
-An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The Assembly Catalog lets you narrow a project to a few reference models before importing geometry.
+An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The AiD CAD Reference Library is the default source for model examples.
 
 **Following the video?** The [v0.1.0 Video companion release](https://github.com/mattward5500/fusion-modeling-agent/releases/tag/v0.1.0) preserves the tutorial version and includes the three skill ZIPs.
 
@@ -30,7 +30,7 @@ Install and sign in to Autodesk Fusion separately. Open a scratch design, enable
 ## Start a modeling job
 
 1. Describe the product, what it needs to do, and any fixed size or hardware constraints. If you start without a brief, Claude asks what you want to model.
-2. Claude checks the Assembly Catalog and recommends up to three models or components, with batch numbers, IDs, and the files to retrieve.
+2. Claude starts with the AiD CAD Reference Library for eligible noncommercial work and selects up to three examples. Autodesk Gallery is optional and never required for setup.
 3. Give Claude a sketch or open an existing Fusion freeform model. Claude uses it to define the design intent, plan editable features, and build and validate the design when live Fusion access is available.
 
 You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** Claude uses that brief to search before it asks for design geometry. See [Modeling Workflow](.claude/skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
@@ -47,35 +47,17 @@ Use the [Fusion Rendering fallback](.claude/skills/fusion-rendering/) for hero i
 
 ## Find and retrieve a model
 
-Start with the [Assembly Catalog](catalog/Fusion_Assembly_Catalog.md). Its starter shortlist contains the most relevant reviewed examples from batches 00–10 for speaker and electronics-enclosure projects. Use the catalog and helper from the repository root.
+Start with the [AiD CAD Reference Library](https://github.com/mattward5500/aid-cad-reference-library) when its license fits the job. Filter the [index](https://github.com/mattward5500/aid-cad-reference-library/blob/v0.1.2/index.json) by product, feature, or interface and select up to three entries by model ID. Read their notes and previews first; download the [model pack](https://github.com/mattward5500/aid-cad-reference-library/releases/tag/v0.1.2) only if STEP geometry is needed. Use STEP as reference, then rebuild with native Fusion features and test what moves and what stays fixed. If AiD is unavailable or not licensed for the job, use user-owned or otherwise appropriately licensed references, or continue from the brief.
 
-```sh
-python3 tools/assembly_catalog.py search speaker grille
-python3 tools/assembly_catalog.py search enclosure --catalog /path/to/Fusion_Assembly_Catalog.md
-```
-
-Search terms are combined with AND. A result includes a batch and assembly ID. If the archive is missing, use the catalog's official Autodesk link for that batch. Autodesk distributes complete batch archives. The retrieval command extracts only selected members from an archive you have downloaded. It uses Python 3 and `bsdtar` with 7z support, which ships on macOS.
-
-```sh
-python3 tools/assembly_catalog.py extract local-data/a1.0.0_02.7z 36189_4338d4eb --output local-data/references --files preview step
-```
-
-Open the extracted `assembly.png` to confirm the match, then import `assembly.step` in Fusion. Request `metadata` for component names and relationships, or `smt` for a workflow that needs native kernel geometry. STEP provides geometry. To use a full local catalog from downloaded archives, rebuild it whenever you add batches.
-
-```sh
-python3 tools/assembly_catalog.py index /path/to/archives --output local-data/Fusion_Assembly_Catalog.md
-python3 tools/assembly_catalog.py search speaker --catalog local-data/Fusion_Assembly_Catalog.md
-```
-
-The index reads assembly metadata and leaves other members in their archives. Its product clues come from source tags and part names, so confirm them in the preview before selecting a model.
+See the [reference guide](REFERENCE.md) and [download steps](Reference_Downloads.md) for the default route and the optional original tutorial source.
 
 ## Example request
 
-> Find a compact Bluetooth speaker enclosure with two driver positions, a service panel and accessible controls. Give me up to three Assembly Catalog references with batch numbers and IDs. Then propose a Fusion feature plan with editable baffle thickness, driver spacing, and rear panel clearance.
+> Find a compact Bluetooth speaker enclosure with two driver positions, a service panel and accessible controls. Give me up to three eligible AiD references by model ID. Then propose a Fusion feature plan with editable baffle thickness, driver spacing, and rear panel clearance.
 
-## Dataset use
+## Optional Autodesk dataset
 
-Autodesk licenses the Fusion 360 Gallery Dataset for non-commercial research. Retrieve archives from Autodesk. Review the license before sharing assets or generated metadata. This repository contains original guidance and a curated reference list. Keep downloaded assets and source-derived catalogs local during normal use. [Autodesk dataset license](https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md)
+**Autodesk Fusion 360 Gallery Dataset is optional and for non-commercial research only.** Obtain it through [Autodesk's official GitHub repository](https://github.com/AutodeskAILab/Fusion360GalleryDataset) and follow the download instructions there. The dataset is governed by [Autodesk's own dataset license](https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md), not this agent's MIT license or the AiD library's CC BY-NC 4.0 terms. Neither the agent nor AiD includes Gallery files. Check the license before sharing or uploading assets or derived data; if an official download is unavailable, skip it rather than using a mirror.
 
 ## License
 

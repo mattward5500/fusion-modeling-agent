@@ -54,15 +54,55 @@
   },
   "licenses": [
     {
+      "id": "cc-by-nc-4.0",
+      "title": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "url": "https://github.com/mattward5500/aid-cad-reference-library/blob/main/LICENSE-NOTICE.md",
+      "status": "verified_source",
+      "checked_on": "2026-12-21",
+      "scope": "Original AiD CAD library materials only. Noncommercial reuse with attribution; commercial use requires separate permission. The Fusion agent's MIT license does not cover this separate library."
+    },
+    {
       "id": "gallery-data",
       "title": "Fusion 360 Gallery Dataset License",
       "url": "https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md",
       "status": "verified_source",
       "checked_on": "2026-12-04",
-      "scope": "Non-commercial research only. Entire dataset redistribution is prohibited. Sharing portions or modifications is conditional. Review terms before sharing data, including hosted uploads. Preserve applicable attribution and consult dataset citations. Review tool code terms separately."
+      "scope": "Optional Autodesk data for non-commercial research only. Obtain only through Autodesk's official GitHub instructions; the agent and AiD do not distribute it. Review Autodesk's separate license before sharing assets or derived data.",
+      "official_source": "https://github.com/AutodeskAILab/Fusion360GalleryDataset"
     }
   ],
   "references": [
+    {
+      "id": "aid-cad-reference-library",
+      "title": "AiD CAD Reference Library",
+      "kind": "original_cad_reference_library",
+      "url": "https://github.com/mattward5500/aid-cad-reference-library",
+      "status": "verified_source",
+      "checked_on": "2026-12-21",
+      "intended_use": "Default reference for eligible noncommercial projects. Search the index and open up to three relevant model entries. Inspect STEP as reference and rebuild parametric features natively in Fusion.",
+      "release": "v0.1.2",
+      "published_counts": {
+        "models": 100
+      },
+      "tags": [
+        "assemblies",
+        "enclosures",
+        "functional features",
+        "organic surfacing",
+        "printed joinery"
+      ],
+      "license_id": "cc-by-nc-4.0",
+      "sample_status": "Source CAD validation and exchange packaging checked; native Fusion rebuild and direct STEP import not verified.",
+      "index_url": "https://github.com/mattward5500/aid-cad-reference-library/blob/v0.1.2/index.json",
+      "acquisition_url": "https://github.com/mattward5500/aid-cad-reference-library/releases/tag/v0.1.2",
+      "representations": [
+        "STEP",
+        "3MF",
+        "PNG",
+        "Markdown",
+        "JSON"
+      ]
+    },
     {
       "id": "gallery-reconstruction",
       "title": "Fusion 360 Gallery Reconstruction",
@@ -397,5 +437,6 @@
       "native_timeline": null,
       "engineering_validation": "not_assessed"
     }
-  ]
+  ],
+  "default_reference_id": "aid-cad-reference-library"
 }
