@@ -2,6 +2,8 @@
 
 An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The AiD CAD Reference Library helps you find a few relevant examples before importing geometry.
 
+**Latest update (v0.2.0):** AiD CAD Reference Library is now the default model-reference source for eligible noncommercial jobs. [Release notes](https://github.com/mattward5500/fusion-modeling-agent/releases/tag/v0.2.0) · [Changelog](CHANGELOG.md)
+
 **Following the video?** The [v0.1.0 Video companion release](https://github.com/mattward5500/fusion-modeling-agent/releases/tag/v0.1.0) preserves the tutorial version and includes the three skill ZIPs.
 
 ## Set up from the GitHub link
